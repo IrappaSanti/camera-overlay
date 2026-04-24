@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/cameraOverlayFragment">
+
+    <fragment
+        android:id="@+id/cameraOverlayFragment"
+        android:name="com.example.cameraoverlay.fragments.CameraOverlayFragment"
+        android:label="Camera Overlay"
+        tools:layout="@layout/fragment_camera_overlay">
+
+        <action
+            android:id="@+id/action_cameraOverlay_to_photoGallery"
+            app:destination="@id/photoGalleryFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/photoGalleryFragment"
+        android:name="com.example.cameraoverlay.fragments.PhotoGalleryFragment"
+        android:label="Photo Gallery"
+        tools:layout="@layout/fragment_photo_gallery">
+
+        <argument
+            android:name="photoCount"
+            android:defaultValue="0"
+            app:argType="integer" />
+
+        <action
+            android:id="@+id/action_photoGallery_to_overlayComparison"
+            app:destination="@id/overlayComparisonFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/overlayComparisonFragment"
+        android:name="com.example.cameraoverlay.fragments.OverlayComparisonFragment"
+        android:label="Overlay Comparison"
+        tools:layout="@layout/fragment_overlay_comparison">
+
+        <action
+            android:id="@+id/action_overlayComparison_to_cameraOverlay"
+            app:destination="@id/cameraOverlayFragment"
+            app:enterAnim="@anim/slide_in_left"
+            app:exitAnim="@anim/slide_out_right"
+            app:popEnterAnim="@anim/slide_in_right"
+            app:popExitAnim="@anim/slide_out_left" />
+    </fragment>
+
+</navigation>
